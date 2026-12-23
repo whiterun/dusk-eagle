@@ -72,4 +72,4 @@ To add a chapter, create its folder in `src/chapters` and register it in `src/ch
 
 ## License
 
-[MIT](LICENSE)
+Copyright © 2026 Rengga Aditya. All rights reserved. The code is public for viewing only; see [LICENSE](LICENSE).
