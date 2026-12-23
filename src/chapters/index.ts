@@ -2,6 +2,7 @@ import '../entities/foes';
 import '../entities/things';
 import type { Chapter } from '../types';
 import { islands } from './01-islands';
+import { craterValley } from './02-crater-valley';
 
 /** Urutan chapter. Untuk menambah chapter: buat foldernya, lalu daftarkan di sini. */
-export const chapters: Chapter[] = [islands];
+export const chapters: Chapter[] = [islands, craterValley];
