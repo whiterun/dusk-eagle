@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dusk Eagle</title>
+<meta name="theme-color" content="#0a333d">
+<meta name="description" content="A low-poly 3D plane shooter: break through the enemy fleet, then defeat the Steel Ray, the Crater Dragon, the Frost Spider, the Sand Colossus, the Abyss Serpent, and the Iron Komodo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Russo+One&display=swap">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<canvas id="c" aria-label="Game area"></canvas>
+<div id="hurt"></div>
+<div id="hud" hidden>
+  <div id="top">
+    <div class="box gauge"><span>Shield</span><div class="bar"><i id="hp"></i></div><span>Engine</span><div class="bar"><i id="en"></i></div></div>
+    <div class="box" id="right"><b class="n" id="score">0</b><span id="bombs"></span></div>
+  </div>
+  <div id="boss" class="box" hidden><span id="bossname"></span><div class="bar"><i id="bosshp"></i></div></div>
+  <div id="comm" class="box" hidden><svg viewBox="0 0 60 60" id="face"></svg><div><b id="who"></b><span id="say"></span></div></div>
+</div>
+<div id="mini" hidden><button id="bpause">Pause</button><button class="mute">Sound: on</button></div>
+<div id="pad"><button data-k="fire" id="fire">Fire</button><button data-k="roll">Roll</button><button data-k="boost">Boost</button><button data-k="bomb">Bomb</button><button data-k="charge">Lock</button></div>
+
+<section class="panel" id="title"><div>
+  <header><h1>Dusk Eagle</h1><div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="id" lang="id">Indonesia</button></div></header>
+  <p id="intro">Fly low over the islands, break through the invading fleet, bring down the Steel Ray, then chase Commodore Komodo across lava, ice, desert, and sea to the Iron Citadel.</p>
+  <dl class="keys">
+    <dt>Arrows / WASD</dt><dd>Steer</dd>
+    <dt>Space</dt><dd>Fire (hold)</dd>
+    <dt>C / K</dt><dd>Hold to lock on, release to fire</dd>
+    <dt>Q and E</dt><dd>Barrel roll, deflects shots</dd>
+    <dt>Shift / X</dt><dd>Boost / brake</dd>
+    <dt>B / L</dt><dd>Bomb</dd>
+    <dt>P / M</dt><dd>Pause / sound</dd>
+  </dl>
+  <p class="touch">Drag on the screen to steer. Hold Lock, then release to fire a homing shot.</p>
+  <div class="diff" role="group" aria-label="Difficulty level"></div>
+  <div class="row"><button class="go" id="start" disabled>Loading…</button><button id="chapters">Chapter map</button><button id="auto">Auto-fire: on</button><button id="inv">Y axis: normal</button><button class="mute">Sound: on</button></div>
+</div></section>
+
+<section class="panel" id="map" hidden><div>
+  <h2 id="maptitle"><span>Chapter map</span></h2>
+  <div id="route" role="group" aria-labelledby="maptitle"></div>
+  <h3 id="mapname"></h3><p id="mapinfo" aria-live="polite"></p>
+  <div class="diff" role="group" aria-label="Difficulty level"></div>
+  <div class="row"><button class="go" id="mapfly">Fly</button><button id="mapback">Back</button></div>
+</div></section>
+
+<section class="panel" id="end" hidden><div>
+  <h2 id="etitle"></h2><p id="etext"></p>
+  <div class="diff" id="ediff" role="group" aria-label="Difficulty level"></div>
+  <div class="row"><button class="go" id="next"></button><button class="go" id="toending">See the ending</button><button id="again">Restart stage</button><button id="resume">Resume</button><button id="toboss">Retry from boss</button><button id="tomap">Chapter map</button><button id="menu">Menu</button></div>
+</div></section>
+
+<section class="panel" id="ending" hidden><div>
+  <h2 id="endingtitle"></h2>
+  <div id="endingtext"></div>
+  <div class="row"><button class="go" id="endingmap">Chapter map</button><button id="endingmenu">Menu</button></div>
+</div></section>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
